@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak 🌙</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Moon */
+        /* 🌙 Improved Crescent Moon */
+        .moon {
+            position: absolute;
+            top: 50px;
+            right: 80px;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffd700, #f1c40f);
+            box-shadow:
+                -15px 0 0 10px #0f2027,
+                0 0 20px #f1c40f,
+                0 0 40px rgba(241, 196, 15, 0.5);
+        }
+
+        /* Stars */
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.2;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.2;
+            }
+        }
+
+        /* Main content */
+        .container {
+            position: relative;
+            top: 150px;
+        }
+
+        h1 {
+            font-size: 50px;
+            color: #f1c40f;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        p {
+            font-size: 20px;
+            margin-top: 20px;
+            animation: fadeIn 3s ease-in-out;
+        }
+
+        /* Button */
+        button {
+            margin-top: 30px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            background: #f1c40f;
+            color: black;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: white;
+        }
+
+        /* Footer */
+        .footer {
+            position: fixed;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+            color: #ccc;
+            opacity: 0.8;
+            animation: fadeIn 4s ease-in-out;
+        }
+
+        .footer span {
+            color: #f1c40f;
+            font-weight: bold;
+            text-shadow: 0 0 10px #f1c40f;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 🎵 Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="funny-music.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- 🌙 Moon -->
+    <div class="moon"></div>
+
+    <script>
+        // ⭐ Generate stars
+        for (let i = 0; i < 80; i++) {
+            let star = document.createElement("div");
+            star.className = "star";
+            star.style.top = Math.random() * 100 + "%";
+            star.style.left = Math.random() * 100 + "%";
+            document.body.appendChild(star);
+        }
+
+        // 👤 Ask name
+        let userName = prompt("🌙 Enter your name:");
+
+        document.addEventListener("DOMContentLoaded", function () {
+            if (userName && userName.trim() !== "") {
+                document.getElementById("greeting").innerText =
+                    "🌙 Eid Mubarak, " + userName + "!";
+            }
+        });
+
+        // 🔊 Play music after click
+        function playMusic() {
+            document.getElementById("bgMusic").play();
+        }
+    </script>
+
+    <!-- 🎉 Main Content -->
+    <div class="container">
+        <h1 id="greeting">🌙 Eid Mubarak 🌙</h1>
+        <p>May Allah bless you with happiness, peace, and prosperity ✨</p>
+
+        <button onclick="showMessage(); playMusic();">
+            Click for Surprise 🎁
+        </button>
+
+        <p id="hiddenMsg" style="display:none; margin-top:20px;">
+            সালাম তো নিলেন।এখন সালামি দেওয়ার ব্যবস্থা করেন।সম্মতি জানালে বিকাশ নাম্বার পাঠাতে পারি।
+        </p>
+    </div>
+
+    <!-- 👨‍💻 Developer Footer -->
+    <div class="footer">
+        Developed by <span>Amith Hasan Robi</span>
+    </div>
+
+    <script>
+        function showMessage() {
+            document.getElementById("hiddenMsg").style.display = "block";
+        }
+    </script>
+
+</body>
+
+</html>
